@@ -2,7 +2,7 @@ This is a design document for the updated BLE plugin API.
 
 The purpose of this document is to discuss an updated BLE plugin API.
 
-# Background
+## Background
 
 The BLE plugin API is rather low-level as it is. The EasyBLE library was created to make the plugin API easier to use. 
 
@@ -14,7 +14,7 @@ This results in 3-4 different APIs to chose from, with varying degree of abstrac
 
 We have decided to revise the BLE plugin library structure. The purpose of this document is to discuss the future direction of the BLE plugin API and high-level libraries.
 
-# Proposal
+## Proposal
 
 We are currently proposing the following:
 
@@ -26,10 +26,10 @@ Work on updated BLE plugin API is in progress in the following branch, please fe
 
 Feedback on this proposal is most welcome.
 
-# Updated plugin API
+## Updated plugin API
 
-# EasyBLE
+## EasyBLE
 
-# Web Bluetooth
+## Web Bluetooth
 
 
