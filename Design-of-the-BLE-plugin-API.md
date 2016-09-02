@@ -10,7 +10,7 @@ Having a library on top of the plugin API has however been a source of confusion
 
 Then there is also the Web Bluetooth library implemented in Bleat (and the Bleat Classic API), which is available for the BLE plugin.
 
-This results in 3-4 different APIs to chose from, with varying degree of abstraction level and implementation status.
+This results in 3-4 different APIs to choose from, with varying degree of abstraction level.
 
 We have decided to revise the BLE plugin library structure. The purpose of this document is to discuss the future direction of the BLE plugin API and high-level libraries.
 
@@ -32,9 +32,17 @@ With some additions to the BLE plugin it can become much more straightforward to
 
 The plugin API will still be fully backwards compatible.
 
-This section will outline the BLE plugin API extensions currentry in progress in this branch: https://github.com/mikaelkindborg/cordova-ble/tree/new-api
+This section will outline the BLE plugin API extensions in progress in this branch: https://github.com/mikaelkindborg/cordova-ble/tree/new-api
 
-TODO: Explain extended BLE plugin API
+### Making is easier to find services, characteristics and descriptors
+
+One thing that requires to write your own code in the BLE plugin API is to get handles for services, characteristics and descriptors. Function readAllServiceData() helps to read services, characteristics and descriptors, but to find the object with the handle for use in the other functions, you need to search the service tree manually.
+
+Three new functions can help with this:
+
+* ´evothings.ble.getService(services, uuid)´
+*
+* 
 
 ## EasyBLE
 
