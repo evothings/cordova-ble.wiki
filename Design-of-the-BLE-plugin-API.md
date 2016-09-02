@@ -44,6 +44,79 @@ Three new functions can help with this:
 * `evothings.ble.getCharacteristic(service, uuid)`
 * `evothings.ble.getDescriptor(characteristic, uuid)`
 
+Example from file [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app.js):
+
+    // Read all services, characteristics and descriptors.
+    evothings.ble.readAllServiceData(
+        deviceHandle,
+        readServicesSuccess,
+        readServicesError)
+
+    function readServicesSuccess(services)
+    {
+        // Get Luxometer service and characteristics.
+        var service = evothings.ble.getService(services, LUXOMETER_SERVICE)
+        var configCharacteristic = evothings.ble.getCharacteristic(service, LUXOMETER_CONFIG)
+        var dataCharacteristic = evothings.ble.getCharacteristic(service, LUXOMETER_DATA)
+
+        // Enable notifications for Luxometer.
+        enableLuxometerNotifications(deviceHandle, configCharacteristic, dataCharacteristic)
+    }
+
+### Abstracting handles
+
+The plugin API uses handles for most functions, to reference devices, services, characteristics and descriptors.
+
+There also exist JavaScript object structures for these objects. Each object has a field named "handle".
+
+The API would be more high-level (less details to keep track of for the developer) if we would allow an object to be passed as a parameter where handle is expected. Handles would still be allowed to pass, for backwards compatibility.
+
+Example of using handles as parameters (existing API):
+
+    // Use notifications to get the luxometer value.
+    function enableLuxometerNotifications(deviceHandle, configCharacteristic, dataCharacteristic)
+    {
+        // Turn Luxometer ON.
+        evothings.ble.writeCharacteristic(
+            deviceHandle,
+            configCharacteristic.handle,
+            new Uint8Array([1]),
+            turnOnLuxometerSuccess,
+            turnOnLuxometerError)
+
+        // Enable notifications from the Luxometer.
+        evothings.ble.enableNotification(
+            deviceHandle,
+            dataCharacteristic.handle,
+            readLuxometerSuccess,
+            readLuxometerError)
+        ...
+    }
+
+One can assume it could be a common programming error to forget to specify the handle, that is writing `configCharacteristic` instead of `configCharacteristic.handle` Allowing objects as parameters would prevent this error and reduce the number of concepts used.
+
+Example of using objects as parameters (extended API):
+
+    // Use notifications to get the luxometer value.
+    function enableLuxometerNotifications(device, configCharacteristic, dataCharacteristic)
+    {
+        // Turn Luxometer ON.
+        evothings.ble.writeCharacteristic(
+            device,
+            configCharacteristic,
+            new Uint8Array([1]),
+            turnOnLuxometerSuccess,
+            turnOnLuxometerError)
+
+        // Enable notifications from the Luxometer.
+        evothings.ble.enableNotification(
+            deviceHandle,
+            dataCharacteristic,
+            readLuxometerSuccess,
+            readLuxometerError)
+        ...
+    }
+
 ## EasyBLE
 
 The plan is to deprecate EasyBLE and recommend using the updated BLE plugin API, or Web Bluetooth.
