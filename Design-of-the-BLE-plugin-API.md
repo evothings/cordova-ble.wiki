@@ -177,9 +177,9 @@ Web Bluetooth: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-a
 
 You are most welcome to give feedback on this proposal:
 
-* On the Evothings Gitter channel: https://gitter.im/evothings/evothings
+* By writing on the Evothings Gitter room: https://gitter.im/evothings/evothings
 * By editing this wiki page 
-* By 
+* By commenting on this issue: https://github.com/evothings/cordova-ble/issues/115
 
 ## Appendix: Reference devices
 
