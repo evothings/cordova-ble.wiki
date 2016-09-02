@@ -41,8 +41,8 @@ One thing that requires to write your own code in the BLE plugin API is to get h
 Three new functions can help with this:
 
 * `evothings.ble.getService(services, uuid)`
-*
-* 
+* `evothings.ble.getCharacteristic(service, uuid)`
+* `evothings.ble.getDescriptor(characteristic, uuid)`
 
 ## EasyBLE
 
