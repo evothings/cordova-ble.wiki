@@ -63,6 +63,8 @@ Example from file [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/ne
         enableLuxometerNotifications(deviceHandle, configCharacteristic, dataCharacteristic)
     }
 
+We have seen devices where characteristics within a service don't have unique UUIDs. In such special cases, the developer can scan the service tree manually, to find the desired characteristic. It would also be possible to provide optional parameters to `evothings.ble.getCharacteristic(service, uuid)`, such as writeType, permissions, and property flags, as a convenience for developers. For example: `evothings.ble.getCharacteristic(service, uuid, [writeType])`
+
 ### Abstracting handles
 
 The plugin API uses handles for most functions, to reference devices, services, characteristics and descriptors.
@@ -154,7 +156,32 @@ Major advantages with Web Bluetooth are:
 
 Drawback is that the standard is not yet fully finalized.
 
-## Reference devices
+## Summary
+
+Our proposal is to extend the BLE plugin API to make it comparable to EasyBLE in ease-of-use, while still keep full backwards compatibility and access to low level functionality.
+
+Two APIs would be supported:
+
+* The BLE plugin API (extended version)
+* Web Bluetooth (add-on library)
+
+EasyBLE would be deprecated.
+
+Comparative examples:
+
+Extened BLE plugin API: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app.js) 185 lines of code (198 lines minus about 13 lines are related to code used for testing that won't be needed when using the final API)
+
+EasyBLE: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/easyble/tisensortag/app.js) 172 lines of code
+
+Web Bluetooth: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/webbluetooth/tisensortag/app.js) 116 lines of code
+
+You are most welcome to give feedback on this proposal:
+
+* On the Evothings Gitter channel: https://gitter.im/evothings/evothings
+* By editing this wiki page 
+* By 
+
+## Appendix: Reference devices
 
 We are using NRF52 as a reference device and also the TI SensorTag CC2650 for the BLE API development.
 
