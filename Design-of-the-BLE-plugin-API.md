@@ -1,6 +1,6 @@
 This is a design document for the updated BLE plugin API.
 
-The purpose of this document is to discuss an updated BLE plugin API.
+The purpose of this document is to discuss an extended BLE plugin API.
 
 ## Background
 
