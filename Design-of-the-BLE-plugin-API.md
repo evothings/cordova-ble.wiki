@@ -26,11 +26,25 @@ Work on updated BLE plugin API is in progress in the following branch, please fe
 
 Feedback on this proposal is most welcome.
 
-## Updated plugin API
+## Updated BLE plugin API
+
+With some additions to the BLE plugin it can become much more straightforward to use, and thus eliminate the need for EasyBLE.
+
+The plugin API will still be fully backwards compatible.
+
+This section will outline the BLE plugin API extensions currentry in progress in this branch: https://github.com/mikaelkindborg/cordova-ble/tree/new-api
+
+TODO: Explain extended BLE plugin API
 
 ## EasyBLE
 
+The plan is to deprecate EasyBLE and recommend using the updated BLE plugin API, or Web Bluetooth.
+
+TODO: Add futher notes aboyt EasyBLE.
+
 ## Web Bluetooth
+
+TODO: Add notes about Web Bluetooth.
 
 ## Reference devices
 
