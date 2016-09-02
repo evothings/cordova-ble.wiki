@@ -36,7 +36,7 @@ This section will outline the BLE plugin API extensions in progress in this bran
 
 ### Making is easier to find services, characteristics and descriptors
 
-One thing that requires to write your own code in the BLE plugin API is to get handles for services, characteristics and descriptors. Function readAllServiceData() helps to read services, characteristics and descriptors, but to find the object with the handle for use in the other functions, you need to search the service tree manually.
+One thing that requires to write your own code in the BLE plugin API is to get handles for services, characteristics and descriptors. Function `evothings.ble.readAllServiceData(deviceHandle, success, error)` helps to read services, characteristics and descriptors, but to find the object with the handle for use in the other functions, you need to search the service tree manually.
 
 Three new functions can help with this:
 
@@ -110,22 +110,49 @@ Example of using objects as parameters (extended API):
 
         // Enable notifications from the Luxometer.
         evothings.ble.enableNotification(
-            deviceHandle,
+            device,
             dataCharacteristic,
             readLuxometerSuccess,
             readLuxometerError)
         ...
     }
 
+### Options for functions
+
+There are some options that would be useful, like being able to tell `evothings.ble.readAllServiceData(deviceHandle, success, error)` to accept an option read only selected services (for improved performance).
+
+The API could consistently use an options object as last parameter for functions that have options (this has been suggested by developers using the API).
+
+### Parsing of advertisement data
+
+EasyBLE provides parsing of the advertisement data record on Android (iOS provides this natively). This should be included in the BLE plugin API.
+
+### Eddystone
+
+Functions for parsing Eddystone scan records could also be made avalable in the BLE plugin, either in the code API, or as an small library bundled with the plugin.
+
 ## EasyBLE
 
 The plan is to deprecate EasyBLE and recommend using the updated BLE plugin API, or Web Bluetooth.
 
-TODO: Add futher notes aboyt EasyBLE.
+The drawbacks with EasyBLE is that it is a separate library, currently not part of the plugin. It is three years old, and has grown incrementally and is now rather bulky, without providing truly high-level abstractions like Web Bluetooth does.
+
+Moreover, with the extended BLE plugin API, the level of detail becomes very similar to EasyBLE, and this library would no longer be needed.
 
 ## Web Bluetooth
 
-TODO: Add notes about Web Bluetooth.
+Web Bluetooth is regarded by several people in the IoT community to be the future standard for writing JavaScript applications for BLE.
+
+The Bleat library has an implementation of Web Bluetooth for the BLE plugin.
+
+Major advantages with Web Bluetooth are:
+
+* High level abstractions (like promises)
+* Has a standards group
+* Working implementation exists
+* Available both in Cordova apps and in (future) web browsers
+
+Drawback is that the standard is not yet fully finalized.
 
 ## Reference devices
 
