@@ -1,1 +1,35 @@
-Here goes the design document for the updated API.
+This is a design document for the updated BLE plugin API.
+
+The purpose of this document is to discuss an updated BLE plugin API.
+
+# Background
+
+The BLE plugin API is rather low-level as it is. The EasyBLE library was created to make the plugin API easier to use. 
+
+Having a library on top of the plugin API has however been a source of confusion. The Evothings library structure for EasyBLE has also been overly complex and hard to use (much because of async script loading and lack of a single distribution JS file, which has been fixed now).
+
+Then there is also the Web Bluetooth library implemented in Bleat (and the Bleat Classic API), which is available for the BLE plugin.
+
+This results in 3-4 different APIs to chose from, with varying degree of abstraction level and implementation status.
+
+We have decided to revise the BLE plugin library structure. The purpose of this document is to discuss the future direction of the BLE plugin API and high-level libraries.
+
+# Proposal
+
+We are currently proposing the following:
+
+* Deprecate the EasyBLE library since it is overlapping with the BLE plugin API and has caused confusion.
+* Introduce a few new functions from EasyBLE to the BLE plugin API, to make the API more straightforward to use.
+* Focus on Web Bluetooth as high level BLE API, since it is a promising standard likely to become widespread among JavaScript developers.
+
+Work on updated BLE plugin API is in progress in the following branch, please feel free to comment and contribute: https://github.com/mikaelkindborg/cordova-ble/tree/new-api
+
+Feedback on this proposal is most welcome.
+
+# Updated plugin API
+
+# EasyBLE
+
+# Web Bluetooth
+
+
