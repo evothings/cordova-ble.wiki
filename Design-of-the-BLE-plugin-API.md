@@ -32,4 +32,16 @@ Feedback on this proposal is most welcome.
 
 ## Web Bluetooth
 
+## Reference devices
+
+We are using NRF52 as a reference device and also the TI SensorTag CC2650 for the BLE API development.
+
+For future examples, one idea is to use the Heart Rate service, as specified by the Bluetooth standard:
+
+https://www.bluetooth.com/specifications/gatt/services
+
+https://www.bluetooth.org/docman/handlers/downloaddoc.ashx?doc_id=239865
+
+A heart rate service can be implemented on NRF52 and be used for testing.
+
 
