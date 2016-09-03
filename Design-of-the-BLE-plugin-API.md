@@ -170,9 +170,7 @@ EasyBLE would be deprecated.
 Comparative examples:
 
 * Extened BLE plugin API: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app.js) 185 lines of code (198 lines minus about 13 lines are related to code used for testing that won't be needed when using the final API)
-
 * EasyBLE: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/easyble/tisensortag/app.js) 172 lines of code
-
 * Web Bluetooth: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/webbluetooth/tisensortag/app.js) 116 lines of code
 
 You are most welcome to give feedback on this proposal:
