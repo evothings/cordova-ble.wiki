@@ -22,7 +22,7 @@ We are currently proposing the following:
 * Introduce a few new functions from EasyBLE to the BLE plugin API, to make the API more straightforward to use.
 * Focus on Web Bluetooth as high level BLE API, since it is a promising standard likely to become widespread among JavaScript developers.
 
-Work on updated BLE plugin API is in progress in the following branch, please feel free to comment and contribute: https://github.com/mikaelkindborg/cordova-ble/tree/new-api
+Work on updated BLE plugin API is in progress in the following branch, please feel free to comment and contribute: https://github.com/mikaelkindborg/cordova-ble/tree/new-api/examples/core/tisensortag
 
 Feedback on this proposal is most welcome.
 
@@ -32,9 +32,9 @@ With some additions to the BLE plugin it can become much more straightforward to
 
 The plugin API will still be fully backwards compatible.
 
-This section will outline the BLE plugin API extensions in progress in this branch: https://github.com/mikaelkindborg/cordova-ble/tree/new-api
+This section will outline the BLE plugin API extensions in progress here: https://github.com/mikaelkindborg/cordova-ble/tree/new-api/examples/core/tisensortag
 
-### Making is easier to find services, characteristics and descriptors
+### Making is easier to find services, characteristics and descriptors (implemented)
 
 One thing that requires to write your own code in the BLE plugin API is to get handles for services, characteristics and descriptors. Function `evothings.ble.readAllServiceData(deviceHandle, success, error)` helps to read services, characteristics and descriptors, but to find the object with the handle for use in the other functions, you need to search the service tree manually.
 
@@ -44,7 +44,7 @@ Three new functions can help with this:
 * `evothings.ble.getCharacteristic(service, uuid)`
 * `evothings.ble.getDescriptor(characteristic, uuid)`
 
-Example from file [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app.js):
+Example from file [app-using-handles.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-handles.js):
 
     // Read all services, characteristics and descriptors.
     evothings.ble.readAllServiceData(
@@ -65,7 +65,7 @@ Example from file [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/ne
 
 We have seen devices where characteristics within a service don't have unique UUIDs. In such special cases, the developer can scan the service tree manually, to find the desired characteristic. It would also be possible to provide optional parameters to `evothings.ble.getCharacteristic(service, uuid)`, such as writeType, permissions, and property flags, as a convenience for developers. For example: `evothings.ble.getCharacteristic(service, uuid, [writeType])`
 
-### Abstracting handles
+### Abstracting handles (implemented)
 
 The plugin API uses handles for most functions, to reference devices, services, characteristics and descriptors.
 
@@ -119,13 +119,13 @@ Example of using objects as parameters (extended API):
         ...
     }
 
-### Options for functions
+### Options for functions (implemented except for readAllServiceData)
 
 There are some options that would be useful, like being able to tell `evothings.ble.readAllServiceData(deviceHandle, success, error)` to accept an option read only selected services (for improved performance).
 
-The API could consistently use an options object as last parameter for functions that have options (this has been suggested by developers using the API).
+The API could consistently use an options object as last parameter for functions that have options (this has been suggested by developers using the API). (Implemented)
 
-### Parsing of advertisement data
+### Parsing of advertisement data (implemented)
 
 EasyBLE provides parsing of the advertisement data record on Android (iOS provides this natively). This should be included in the BLE plugin API.
 
@@ -167,9 +167,12 @@ Two APIs would be supported:
 
 EasyBLE would be deprecated.
 
+Current implementation of extended API is in file: https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/extended-ble.js
+
 Comparative examples:
 
-* Extened BLE plugin API: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app.js) 185 lines of code (198 lines minus about 13 lines are related to code used for testing that won't be needed when using the final API)
+* Extended BLE plugin API - example using handles: [app.js]([app-using-handles.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-handles.js)) 185 lines of code (198 lines minus about 13 lines are related to code used for testing that won't be needed when using the final API)
+* Extended BLE plugin API - example using objects: [app.js]([app-using-objects.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-objects.js)) 179 lines of code (192 minus 13)
 * EasyBLE: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/easyble/tisensortag/app.js) 172 lines of code
 * Web Bluetooth: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/webbluetooth/tisensortag/app.js) 116 lines of code
 
