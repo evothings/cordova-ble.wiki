@@ -171,8 +171,8 @@ Current implementation of extended API is in file: https://github.com/mikaelkind
 
 Comparative examples:
 
-* Extended BLE plugin API - example using handles: [app.js]([app-using-handles.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-handles.js)) 185 lines of code (198 lines minus about 13 lines are related to code used for testing that won't be needed when using the final API)
-* Extended BLE plugin API - example using objects: [app.js]([app-using-objects.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-objects.js)) 179 lines of code (192 minus 13)
+* Extended BLE plugin API - example using handles: [app-using-handles.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-handles.js) 185 lines of code (198 lines minus about 13 lines are related to code used for testing that won't be needed when using the final API)
+* Extended BLE plugin API - example using objects: [app-using-objects.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-objects.js) 179 lines of code (192 minus 13)
 * EasyBLE: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/easyble/tisensortag/app.js) 172 lines of code
 * Web Bluetooth: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/webbluetooth/tisensortag/app.js) 116 lines of code
 
