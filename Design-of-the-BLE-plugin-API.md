@@ -129,6 +129,130 @@ The API could consistently use an options object as last parameter for functions
 
 EasyBLE provides parsing of the advertisement data record on Android (iOS provides this natively). This should be included in the BLE plugin API.
 
+### Simplified connect and service discovery
+
+#### Existing API - connect to a device and read/write characteristics (implemented)
+
+Once a device is discovered, here is how to connect, read services and read/write to the device:
+
+    evothings.ble.connect(device, connectCallback, connectError)
+
+    function connectCallback(connectInfo)
+    {
+        if (connectInfo.state == evothings.ble.connectionState.STATE_CONNECTED)
+        {
+            // Read all services, characteristics and descriptors.
+            evothings.ble.readAllServiceData(
+                device,
+                readServicesSuccess,
+                readServicesError)
+        }
+        if (connectInfo.state == evothings.ble.connectionState.STATE_DISCONNECTED)
+        {
+            showMessage('Device disconnected')
+        }
+    }
+
+    function readServicesSuccess(services)
+    {
+        // Get service and characteristic.
+        var service = evothings.ble.getService(services, SERVICE_UUID)
+        var characteristic = evothings.ble.getCharacteristic(service, CHARACTERISTIC_UUID)
+
+        // Start writing/reading/enabling notifications for the characteristic.
+        communicateWithDevice(device, characteristic)
+    }
+
+    function communicateWithDevice(device, characteristic)
+    {
+        // How to write a characteristic.
+        evothings.ble.writeCharacteristic(
+            device,
+            characteristic,
+            dataToWrite,
+            writeSuccess,
+            writeError)
+            
+        // How to read a characteristic.
+        evothings.ble.readCharacteristic(
+            device,
+            characteristic,
+            readSuccess,
+            readError)
+            
+        // How to enable notifications.
+        evothings.ble.enableNotification(
+            device,
+            characteristic,
+            notificationCallback,
+            notificationError)
+    }
+    
+    function readServicesError(error)
+    {
+        showMessage('Read services error: ' + error)
+    }
+
+    function connectError(error)
+    {
+        showMessage('Connect error: ' + error)
+    }
+
+#### Extended API - higher-level connect function (proposal)
+
+Same code as above, but made higher level by automatic discovery of services by connect (this can be turned off by supplying an options object), and an optional disconnected callback added to connect to eliminate the if-statement inside the connected callback used in the above code:
+
+    evothings.ble.connect(
+        device, 
+        connectedCallback, 
+        disconnectedCallback, 
+        connectError)
+
+    function connectedCallback(connectInfo)
+    {
+        // Get service and characteristic.
+        var service = evothings.ble.getService(services, SERVICE_UUID)
+        var characteristic = evothings.ble.getCharacteristic(service, CHARACTERISTIC_UUID)
+
+        // Start writing/reading/enabling notifications for the characteristic.
+        communicateWithDevice(device, characteristic)
+    }
+
+    function communicateWithDevice(device, characteristic)
+    {
+        // How to write a characteristic.
+        evothings.ble.writeCharacteristic(
+            device,
+            characteristic,
+            dataToWrite,
+            writeSuccess,
+            writeError)
+            
+        // How to read a characteristic.
+        evothings.ble.readCharacteristic(
+            device,
+            characteristic,
+            readSuccess,
+            readError)
+            
+        // How to enable notifications.
+        evothings.ble.enableNotification(
+            device,
+            characteristic,
+            notificationCallback,
+            notificationError)
+    }
+    
+    function disconnectedCallback(connectInfo)
+    {
+        showMessage('Device disconnected')
+    }
+
+    function connectError(error)
+    {
+        showMessage('Connect error: ' + error)
+    }
+
 ### Eddystone
 
 Functions for parsing Eddystone scan records could also be made avalable in the BLE plugin, either in the code API, or as an small library bundled with the plugin.
