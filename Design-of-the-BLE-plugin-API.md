@@ -202,7 +202,7 @@ Once a device is discovered, here is how to connect, read services and read/writ
 
 Same code as above, but made higher level by automatic discovery of services by connect (this can be turned off by supplying an options object), and an optional disconnected callback added to connect to eliminate the if-statement inside the connected callback used in the above code:
 
-    evothings.ble.connect(
+    evothings.ble.connectToDevice(
         device, 
         connectedCallback, 
         disconnectedCallback, 
