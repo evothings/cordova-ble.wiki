@@ -208,10 +208,10 @@ Same code as above, but made higher level by automatic discovery of services by 
         disconnectedCallback, 
         connectError)
 
-    function connectedCallback(connectInfo)
+    function connectedCallback(device)
     {
         // Get service and characteristic.
-        var service = evothings.ble.getService(services, SERVICE_UUID)
+        var service = evothings.ble.getService(device, SERVICE_UUID)
         var characteristic = evothings.ble.getCharacteristic(service, CHARACTERISTIC_UUID)
 
         // Start writing/reading/enabling notifications for the characteristic.
@@ -243,7 +243,7 @@ Same code as above, but made higher level by automatic discovery of services by 
             notificationError)
     }
     
-    function disconnectedCallback(connectInfo)
+    function disconnectedCallback(device)
     {
         showMessage('Device disconnected')
     }
