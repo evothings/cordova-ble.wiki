@@ -44,7 +44,7 @@ Three new functions can help with this:
 * `evothings.ble.getCharacteristic(service, uuid)`
 * `evothings.ble.getDescriptor(characteristic, uuid)`
 
-Example from file [app-using-handles.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-handles.js):
+Example from file [app-using-higher-level-api.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-higher-level-api.js):
 
     // Read all services, characteristics and descriptors.
     evothings.ble.readAllServiceData(
@@ -198,7 +198,7 @@ Once a device is discovered, here is how to connect, read services and read/writ
         showMessage('Connect error: ' + error)
     }
 
-#### Extended API - higher-level connect function (proposal)
+#### Extended API - higher-level connect function (implemented)
 
 Same code as above, but made higher level by automatic discovery of services by connect (this can be turned off by supplying an options object), and an optional disconnected callback added to connect to eliminate the if-statement inside the connected callback used in the above code:
 
@@ -295,8 +295,9 @@ Current implementation of extended API is in file: https://github.com/mikaelkind
 
 Comparative examples:
 
-* Extended BLE plugin API - example using handles: [app-using-handles.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-handles.js) 185 lines of code (198 lines minus about 13 lines are related to code used for testing that won't be needed when using the final API)
-* Extended BLE plugin API - example using objects: [app-using-objects.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-objects.js) 179 lines of code (188 lines minus 9 lines that won't be needed in production)
+* Extended BLE plugin API - example using handles: [app-using-lower-level-api.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-lower-level-api.js) 185 lines of code (198 lines minus about 13 lines are related to code used for testing that won't be needed when using the final API)
+* Extended BLE plugin API - example using objects: [app-using-higher-level-api.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-higher-level-api.js) 179 lines of code (188 lines minus 9 lines that won't be needed in production)
+* Extended BLE plugin API - example using objects: [app-using-higher-level-api-with-automatic-service-discovery.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-higher-level-api-with-automatic-service-discovery.js) 166 lines of code (175 lines minus 9 lines that won't be needed in production)
 * EasyBLE: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/easyble/tisensortag/app.js) 172 lines of code
 * Web Bluetooth: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/webbluetooth/tisensortag/app.js) 116 lines of code
 
