@@ -32,7 +32,7 @@ With some additions to the BLE plugin it can become much more straightforward to
 
 The plugin API will still be fully backwards compatible.
 
-This section will outline the BLE plugin API extensions in progress here: https://github.com/mikaelkindborg/cordova-ble/tree/new-api/examples/core/tisensortag
+This section outlines the BLE plugin API extensions implemented here: https://github.com/mikaelkindborg/cordova-ble
 
 ### Making is easier to find services, characteristics and descriptors (implemented)
 
@@ -40,28 +40,17 @@ One thing that requires to write your own code in the BLE plugin API is to get h
 
 Three new functions can help with this:
 
-* `evothings.ble.getService(services, uuid)`
+* `evothings.ble.getService(device, uuid)`
 * `evothings.ble.getCharacteristic(service, uuid)`
 * `evothings.ble.getDescriptor(characteristic, uuid)`
 
-Example from file [app-using-higher-level-api.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-higher-level-api.js):
+Code from TI SensorTag example app in file [app.js](https://github.com/mikaelkindborg/cordova-ble/tree/master/examples/core-api/tisensortag):
 
-    // Read all services, characteristics and descriptors.
-    evothings.ble.readAllServiceData(
-        deviceHandle,
-        readServicesSuccess,
-        readServicesError)
 
-    function readServicesSuccess(services)
-    {
-        // Get Luxometer service and characteristics.
-        var service = evothings.ble.getService(services, LUXOMETER_SERVICE)
-        var configCharacteristic = evothings.ble.getCharacteristic(service, LUXOMETER_CONFIG)
-        var dataCharacteristic = evothings.ble.getCharacteristic(service, LUXOMETER_DATA)
-
-        // Enable notifications for Luxometer.
-        enableLuxometerNotifications(deviceHandle, configCharacteristic, dataCharacteristic)
-    }
+    // Get Luxometer service and characteristics.
+    var service = evothings.ble.getService(device, LUXOMETER_SERVICE)
+    var configCharacteristic = evothings.ble.getCharacteristic(service, LUXOMETER_CONFIG)
+    var dataCharacteristic = evothings.ble.getCharacteristic(service, LUXOMETER_DATA)
 
 We have seen devices where characteristics within a service don't have unique UUIDs. In such special cases, the developer can scan the service tree manually, to find the desired characteristic. It would also be possible to provide optional parameters to `evothings.ble.getCharacteristic(service, uuid)`, such as writeType, permissions, and property flags, as a convenience for developers. For example: `evothings.ble.getCharacteristic(service, uuid, [writeType])`
 
@@ -73,53 +62,43 @@ There also exist JavaScript object structures for these objects. Each object has
 
 The API would be more high-level (less details to keep track of for the developer) if we would allow an object to be passed as a parameter where handle is expected. Handles would still be allowed to pass, for backwards compatibility.
 
-Example of using handles as parameters (existing API):
+Example of using handles as parameters (old API):
 
-    // Use notifications to get the luxometer value.
-    function enableLuxometerNotifications(deviceHandle, configCharacteristic, dataCharacteristic)
-    {
-        // Turn Luxometer ON.
-        evothings.ble.writeCharacteristic(
-            deviceHandle,
-            configCharacteristic.handle,
-            new Uint8Array([1]),
-            turnOnLuxometerSuccess,
-            turnOnLuxometerError)
+    // Turn Luxometer ON.
+    evothings.ble.writeCharacteristic(
+        deviceHandle,
+        configCharacteristic.handle,
+        new Uint8Array([1]),
+        turnOnLuxometerSuccess,
+        turnOnLuxometerError)
 
-        // Enable notifications from the Luxometer.
-        evothings.ble.enableNotification(
-            deviceHandle,
-            dataCharacteristic.handle,
-            readLuxometerSuccess,
-            readLuxometerError)
-        ...
-    }
+    // Enable notifications from the Luxometer.
+    evothings.ble.enableNotification(
+        deviceHandle,
+        dataCharacteristic.handle,
+        readLuxometerSuccess,
+        readLuxometerError)
 
 One can assume it could be a common programming error to forget to specify the handle, that is writing `configCharacteristic` instead of `configCharacteristic.handle` Allowing objects as parameters would prevent this error and reduce the number of concepts used.
 
 Example of using objects as parameters (extended API):
 
-    // Use notifications to get the luxometer value.
-    function enableLuxometerNotifications(device, configCharacteristic, dataCharacteristic)
-    {
-        // Turn Luxometer ON.
-        evothings.ble.writeCharacteristic(
-            device,
-            configCharacteristic,
-            new Uint8Array([1]),
-            turnOnLuxometerSuccess,
-            turnOnLuxometerError)
+    // Turn Luxometer ON.
+    evothings.ble.writeCharacteristic(
+        device,
+        configCharacteristic,
+        new Uint8Array([1]),
+        turnOnLuxometerSuccess,
+        turnOnLuxometerError)
 
-        // Enable notifications from the Luxometer.
-        evothings.ble.enableNotification(
-            device,
-            dataCharacteristic,
-            readLuxometerSuccess,
-            readLuxometerError)
-        ...
-    }
+    // Enable notifications from the Luxometer.
+    evothings.ble.enableNotification(
+        device,
+        dataCharacteristic,
+        readLuxometerSuccess,
+        readLuxometerError)
 
-### Options for functions (implemented except for readAllServiceData)
+### Options for functions (implemented)
 
 There are some options that would be useful, like being able to tell `evothings.ble.readAllServiceData(deviceHandle, success, error)` to accept an option read only selected services (for improved performance).
 
@@ -131,7 +110,7 @@ EasyBLE provides parsing of the advertisement data record on Android (iOS provid
 
 ### Simplified connect and service discovery
 
-#### Existing API - connect to a device and read/write characteristics (implemented)
+#### Existing API - connect to a device and read/write characteristics
 
 Once a device is discovered, here is how to connect, read services and read/write to the device:
 
@@ -291,15 +270,14 @@ Two APIs would be supported:
 
 EasyBLE would be deprecated.
 
-Current implementation of extended API is in file: https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/extended-ble.js
+Implementation of extended API is in file: https://github.com/mikaelkindborg/cordova-ble/blob/master/ble.js
 
 Comparative examples:
 
-* Extended BLE plugin API - example using handles: [app-using-lower-level-api.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-lower-level-api.js) 185 lines of code (198 lines minus about 13 lines are related to code used for testing that won't be needed when using the final API)
-* Extended BLE plugin API - example using objects: [app-using-higher-level-api.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-higher-level-api.js) 179 lines of code (188 lines minus 9 lines that won't be needed in production)
-* Extended BLE plugin API - example using objects and automatic service discovery: [app-using-higher-level-api-with-automatic-service-discovery.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/core/tisensortag/app-using-higher-level-api-with-automatic-service-discovery.js) 166 lines of code (175 lines minus 9 lines that won't be needed in production)
-* EasyBLE: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/easyble/tisensortag/app.js) 172 lines of code
-* Web Bluetooth: [app.js](https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/webbluetooth/tisensortag/app.js) 116 lines of code
+* Extended BLE plugin API: 172 lines of code - https://github.com/mikaelkindborg/cordova-ble/blob/master/examples/core-api/tisensortag/app.js
+* BLE plugin API using handles: 196 lines of code - https://github.com/mikaelkindborg/cordova-ble/blob/master/examples/core-api/tisensortag-low-level-api/app.js
+* EasyBLE: 179 lines of code - https://github.com/mikaelkindborg/cordova-ble/blob/master/examples/deprecated/easyble/tisensortag/app.js
+* Web Bluetooth: 116 lines of code - https://github.com/mikaelkindborg/cordova-ble/blob/new-api/examples/webbluetooth/tisensortag/app.js
 
 You are most welcome to give feedback on this proposal:
 
