@@ -22,8 +22,6 @@ We are currently proposing the following:
 * Introduce a few new functions from EasyBLE to the BLE plugin API, to make the API more straightforward to use.
 * Focus on Web Bluetooth as high level BLE API, since it is a promising standard likely to become widespread among JavaScript developers.
 
-Work on updated BLE plugin API is in progress in the following branch, please feel free to comment and contribute: https://github.com/mikaelkindborg/cordova-ble/tree/new-api/examples/core/tisensortag
-
 Feedback on this proposal is most welcome.
 
 ## Updated BLE plugin API
